@@ -1,0 +1,8 @@
+node_modules/
+.dev.vars
+.wrangler/
+*.pem
+*-sa-key.json
+service-account*.json
+.DS_Store
+test/.tmp/

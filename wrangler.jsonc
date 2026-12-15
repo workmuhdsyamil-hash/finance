@@ -1,0 +1,34 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dppkkn-kewangan",
+  "main": "src/index.js",
+  "compatibility_date": "2025-09-01",
+
+  // Frontend (static) dihidangkan terus; semua /api/* lalu Worker dahulu.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+
+  // Workers KV: resit dan backup. GANTI "ISI_ID_KV_DI_SINI" dengan ID namespace
+  // `dppkkn-fail` (lihat PANDUAN-SETUP.md, langkah 0.11).
+  "kv_namespaces": [
+    { "binding": "FAIL", "id": "ISI_ID_KV_DI_SINI" }
+  ],
+
+  // Durable Object (SQLite-backed): barisan tulis satu demi satu + rate limit.
+  "durable_objects": {
+    "bindings": [{ "name": "PENULIS", "class_name": "Penulis" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Penulis"] }],
+
+  // Backup bulanan: 1 haribulan, 00:00 UTC (08:00 pagi waktu Malaysia).
+  "triggers": { "crons": ["0 0 1 * *"] },
+
+  "observability": { "enabled": true }
+
+  // Secrets (JANGAN letak di sini; masukkan di Cloudflare dashboard):
+  //   GOOGLE_SA_EMAIL, GOOGLE_SA_PRIVATE_KEY, SHEET_ID, SESSION_SECRET,
+  //   SUPERADMIN_EMAILS, GOOGLE_CLIENT_ID
+}

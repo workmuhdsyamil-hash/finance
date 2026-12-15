@@ -1,0 +1,14 @@
+{
+  "name": "dppkkn-kewangan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistem Kewangan & Sumbangan DPPKKN",
+  "scripts": {
+    "dev": "wrangler dev --local --port 8787",
+    "deploy": "wrangler deploy",
+    "test": "node test/run.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}
