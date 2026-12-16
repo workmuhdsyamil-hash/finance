@@ -14,7 +14,7 @@
   // Workers KV: resit dan backup. GANTI "ISI_ID_KV_DI_SINI" dengan ID namespace
   // `dppkkn-fail` (lihat PANDUAN-SETUP.md, langkah 0.11).
   "kv_namespaces": [
-    { "binding": "FAIL", "id": "ISI_ID_KV_DI_SINI" }
+    { "binding": "FAIL", "id": "0a676675ce7e47c784f315ef4f76d302" }
   ],
 
   // Durable Object (SQLite-backed): barisan tulis satu demi satu + rate limit.
